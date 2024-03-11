@@ -1,4 +1,4 @@
-"""WSGI config for releation tracker project."""
+"""WSGI config for relation tracker project."""
 
 import os
 
@@ -8,7 +8,7 @@ from relation_tracker_backend.settings.wsgi.health_check import health_check
 
 os.environ.setdefault(
     "DJANGO_SETTINGS_MODULE",
-    f"relation_tracker_backend.settings.{os.environ.get('ENV_NAME')}",
+    f"relation_tracker_backend.settings",
 )
 application = get_wsgi_application()
 application = health_check(application, "/health")
