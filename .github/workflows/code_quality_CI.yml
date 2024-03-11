@@ -36,8 +36,7 @@ jobs:
       - name: Run Pre-Commit
         run: |
           sudo apt-get update
-          cd backend
+          cd relation_tracker_backend
           poetry install
           pip install virtualenv==20.10.0
-          pip install pre-commit
           pre-commit run --all-files
