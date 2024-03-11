@@ -37,6 +37,5 @@ jobs:
         run: |
           sudo apt-get update
           poetry install
-          cd relation_tracker_backend
           pip install virtualenv==20.10.0
-          pre-commit run --all-files
+          poetry run pre-commit run --all-files
