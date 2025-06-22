@@ -13,7 +13,9 @@ def get_installed_apps(debug: bool) -> typing.List:
         "django.contrib.staticfiles",
     ]
 
-    relation_tracker_backend_apps = []
+    relation_tracker_backend_apps = [
+        "relation_tracker_app",
+    ]
 
     third_party_packages = [
         "rest_framework",

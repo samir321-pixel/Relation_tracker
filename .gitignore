@@ -3,3 +3,4 @@
 *.xml
 *.iml
 *.pyc
+relation_tracker_backend/db.sqlite3
