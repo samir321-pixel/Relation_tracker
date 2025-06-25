@@ -16,12 +16,12 @@ if env_file.is_file():
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
-
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG", default=False)
 # SECURITY WARNING: don't run with debug turned on in production!
 
+IS_PROD_ENV = env("ENV_NAME").lower() == "prod"
 EXPOSE_ADMIN_SITE = env("EXPOSE_ADMIN_SITE", default=False)
 
 INSTALLED_APPS = get_installed_apps(DEBUG)
@@ -54,7 +54,6 @@ DATABASES = {
         "NAME": BASE_DIR / "db.sqlite3",
     }
 }
-
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/

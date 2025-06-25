@@ -3,7 +3,6 @@
 import os
 
 from django.core.asgi import get_asgi_application
-
 from relation_tracker_backend.settings.asgi.health_check import health_check
 
 os.environ.setdefault(

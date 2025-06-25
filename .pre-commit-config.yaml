@@ -53,3 +53,12 @@ repos:
     hooks:
       - id: bandit
         language_version: python3
+
+  - repo: local
+    hooks:
+      - id: check-migrations
+        name: Run Check Migrations Command
+        entry: poetry run --directory backend python relation_tracker_backend/manage.py check_migrations relation_tracker_app --throw-exception
+        language: system
+        types: [ python ]
+        pass_filenames: false

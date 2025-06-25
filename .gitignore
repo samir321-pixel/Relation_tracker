@@ -3,4 +3,5 @@
 *.xml
 *.iml
 *.pyc
-relation_tracker_backend/db.sqlite3
+/.vscode
+backend/relation_tracker_backend/db.sqlite3

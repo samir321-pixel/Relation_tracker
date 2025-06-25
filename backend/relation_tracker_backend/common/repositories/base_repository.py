@@ -234,6 +234,9 @@ class BaseRepository(Generic[T]):
         Args:
             instances (List[T]): List of model instances to update.
             fields (List[str]): Fields to update.
+
+        Returns:
+            None
         """
         print(f"Bulk updating {self.model.__name__} instances.")
         self.manager.bulk_update(
