@@ -1,4 +1,4 @@
-"""This module defines the RegisterSerializer for handling user registration."""
+"""This module defines the `RegisterSerializer` for handling user registration."""
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
