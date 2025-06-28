@@ -13,9 +13,7 @@ REGEXS_MAP: Dict[str, Pattern] = {
 
 
 class PIIRegex:
-    """
-    A class that contains a static method to get PII regex matches.
-    """
+    """A class that contains a static method to get PII regex matches."""
 
     @staticmethod
     def get_matches(text: str) -> Dict[str, list]:

@@ -1,3 +1,4 @@
+"""This module provides regular expressions for matching various types of Personally Identifiable Information (PII)."""
 import re
 
 # Regular expression for email
