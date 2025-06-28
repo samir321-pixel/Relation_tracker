@@ -1,4 +1,4 @@
-"""Test case for check migrations."""
+"""Test suite for the `check_migrations` management command."""
 import typing
 from typing import List, Tuple
 from unittest import mock
@@ -26,7 +26,9 @@ EXPECTED_RISKY_RESULTS: List[Tuple[str, str]] = [
 ]
 
 
-def test_check_risky_migrations_returns_expected_operations(mock_command):
+def test_check_risky_migrations_returns_expected_operations(
+    mock_check_migrations_command,
+):
     """
     Test that the command correctly identifies risky operations in a migration.
 
@@ -38,18 +40,22 @@ def test_check_risky_migrations_returns_expected_operations(mock_command):
     """
     with (
         mock.patch.object(
-            mock_command, "get_migration_names", return_value={RISKY_MIGRATION}
+            mock_check_migrations_command,
+            "get_migration_names",
+            return_value={RISKY_MIGRATION},
         ),
         mock.patch.object(
-            mock_command, "get_migration_operations", return_value=RISKY_OPS
+            mock_check_migrations_command,
+            "get_migration_operations",
+            return_value=RISKY_OPS,
         ),
     ):
-        result = mock_command.check_risky_migrations("dummy_app")
+        result = mock_check_migrations_command.check_risky_migrations("dummy_app")
 
     assert sorted(result) == sorted(EXPECTED_RISKY_RESULTS)
 
 
-def test_check_risky_migrations_skips_excluded(mock_command):
+def test_check_risky_migrations_skips_excluded(mock_check_migrations_command):
     """
     Test that excluded migrations are properly skipped and not evaluated.
 
@@ -60,16 +66,20 @@ def test_check_risky_migrations_skips_excluded(mock_command):
         That no operations are evaluated for excluded migrations.
         That the result is an empty list.
     """
-    excluded_migration = "0003_skip_me"
+    excluded_migration: str = "0003_skip_me"
     EXCLUDED_MIGRATIONS.append(excluded_migration)
 
     with (
         mock.patch.object(
-            mock_command, "get_migration_names", return_value={excluded_migration}
+            mock_check_migrations_command,
+            "get_migration_names",
+            return_value={excluded_migration},
         ),
-        mock.patch.object(mock_command, "get_migration_operations") as mock_get_ops,
+        mock.patch.object(
+            mock_check_migrations_command, "get_migration_operations"
+        ) as mock_get_ops,
     ):
-        result = mock_command.check_risky_migrations("dummy_app")
+        result = mock_check_migrations_command.check_risky_migrations("dummy_app")
 
     # Assertions
     mock_get_ops.assert_not_called()  # It shouldn't even check operations
@@ -79,7 +89,9 @@ def test_check_risky_migrations_skips_excluded(mock_command):
     EXCLUDED_MIGRATIONS.remove(excluded_migration)
 
 
-def test_handle_raises_exception_on_risky_migration_with_flag(mock_command):
+def test_handle_raises_exception_on_risky_migration_with_flag(
+    mock_check_migrations_command,
+):
     """
     Test that `handle()` raises an exception when risky migrations are found and `--throw-exception` is passed.
 
@@ -89,14 +101,16 @@ def test_handle_raises_exception_on_risky_migration_with_flag(mock_command):
     Asserts:
         That an Exception is raised with the correct error message.
     """
-    risky_result = [("0002_risky", "DeleteModel")]
+    risky_result: List[Tuple[str, str]] = [("0002_risky", "DeleteModel")]
 
     with (
         mock.patch.object(
-            mock_command, "check_risky_migrations", return_value=risky_result
+            mock_check_migrations_command,
+            "check_risky_migrations",
+            return_value=risky_result,
         ),
         pytest.raises(Exception) as exc_info,
     ):
-        mock_command.handle(app_name="dummy_app", throw_exception=True)
+        mock_check_migrations_command.handle(app_name="dummy_app", throw_exception=True)
 
     assert "Breaking operations identified" in str(exc_info.value)

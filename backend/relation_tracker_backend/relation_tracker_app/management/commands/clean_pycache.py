@@ -32,15 +32,11 @@ class Command(BaseCommand):
         pycache_paths: typing.List[str] = self._find_pycache_dirs(project_root)
 
         if not pycache_paths:
-            self.stdout.write(self.style.WARNING("No __pycache__ directories found."))
+            logger.warning(self.style.WARNING("No __pycache__ directories found."))
             return
 
         deleted_count: int = self._delete_dirs(pycache_paths)
-        self.stdout.write(
-            self.style.SUCCESS(
-                f"Successfully deleted {deleted_count} __pycache__ directories."
-            )
-        )
+        logger.info(f"Successfully deleted {deleted_count} __pycache__ directories.")
 
     def _find_pycache_dirs(self, root_path: str) -> typing.List[str]:
         """
@@ -72,7 +68,7 @@ class Command(BaseCommand):
         for path in dirs:
             try:
                 shutil.rmtree(path)
-                self.stdout.write(self.style.SUCCESS(f"Deleted: {path}"))
+                logger.info(self.style.SUCCESS(f"Deleted: {path}"))
                 deleted += 1
             except Exception as e:
                 self.stderr.write(f"Error deleting {path}: {e}")
