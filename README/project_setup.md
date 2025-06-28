@@ -13,11 +13,11 @@ Make sure the following are installed on your system:
 
 Follow these steps to get the project running locally:
 
-### 1️⃣ Install Python 3.10
+### Install Python 3.10
 
 ---
 
-### 2️⃣ Create & Activate Virtual Environment
+### Create & Activate Virtual Environment
 
 Open your terminal or command prompt and run:
 
@@ -39,7 +39,7 @@ source venv/bin/activate
 
 ---
 
-### 3️⃣ Install Poetry (Version 2.1.3)
+### Install Poetry (Version 2.1.3)
 
 Use the official installation method and then install the specific version:
 
@@ -59,17 +59,10 @@ You can verify the version using:
 poetry --version
 ```
 
----
-
-### 4️⃣ Navigate to the Project Directory
-
-```bash
-cd \Projects\Relation_tracker
-```
 
 ---
 
-### 5️⃣ Install Dependencies
+### Install Dependencies
 
 ```bash
 poetry install
@@ -77,23 +70,33 @@ poetry install
 
 ---
 
-### 6️⃣ Run Migrations
+### Run Migrations
 
 Before starting the development server, run the following command to apply database migrations:
 
 ```bash
-poetry run python manage.py migrate
+poetry run --directory backend python relation_tracker_backend/manage.py runserver migrate
 ```
 
 ---
 
-### 7️⃣ Run the Development Server
+### Run the Development Server
 
 ```bash
-poetry run python manage.py runserver
+poetry run --directory backend python relation_tracker_backend/manage.py runserver
 ```
 
 ---
+
+### Run Test case
+```bash
+poetry run --directory backend pytest -s -vv  --cov=relation_tracker_app
+```
+
+### Create Test coverage
+```bash
+poetry run --directory backend pytest -s -vv  --cov=relation_tracker_app --cov-report=term-missing --cov-report=html
+```
 
 ## ✅ You're All Set!
 
