@@ -58,7 +58,7 @@ repos:
   - repo: local
     hooks:
       - id: check-migrations
-        name: Check Migrations
+        name: check migrations
         entry: poetry run --directory backend python relation_tracker_backend/manage.py check_migrations relation_tracker_app --throw-exception
         language: system
         types: [ python ]
@@ -67,7 +67,7 @@ repos:
   - repo: local
     hooks:
       - id: remove-pycache
-        name: Clean Pycache
+        name: clean pycache
         entry: poetry run --directory backend python relation_tracker_backend/manage.py clean_pycache
         language: system
         types: [ python ]
