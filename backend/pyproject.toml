@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "relation-tracker-backend"
+version = "0.1.0"
+description = ""
+authors = ["Samir Saitwal <Saitwalsamir@gmail.com>"]
+#readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+django-environ = "^0.11.2"
+django = "^5.0.3"
+djangorestframework = "^3.14.0"
+django-cors-headers = "^4.3.1"
+drf-yasg = "^1.21.7"
+djangorestframework-simplejwt = "^5.3.1"
+pre-commit = "^3.6.2"
+structlog = "^25.4.0"
+pytest = "^8.4.1"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest-cov = "^6.2.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
