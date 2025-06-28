@@ -53,6 +53,7 @@ repos:
     hooks:
       - id: bandit
         language_version: python3
+        args: ["-x", "backend/relation_tracker_backend/tests"]
 
   - repo: local
     hooks:
