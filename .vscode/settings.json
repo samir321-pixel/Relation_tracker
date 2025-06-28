@@ -7,5 +7,10 @@
     "settings": {
         "python.terminal.activateEnvInCurrentTerminal": true,
         "python.defaultInterpreterPath": "D:/Projects/env/Scripts/python.exe"
-    }
+    },
+    "python.testing.pytestArgs": [
+        "."
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
 }

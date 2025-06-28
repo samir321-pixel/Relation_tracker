@@ -62,3 +62,12 @@ repos:
         language: system
         types: [ python ]
         pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: remove-pycache
+        name: Run Clean Pycache Command
+        entry: poetry run --directory backend python relation_tracker_backend/manage.py clean_pycache
+        language: system
+        types: [ python ]
+        pass_filenames: false

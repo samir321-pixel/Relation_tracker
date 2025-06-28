@@ -10,10 +10,10 @@ from django.db.migrations import AlterField, DeleteModel, RemoveField
 from django.db.migrations.loader import MigrationLoader
 
 logger = structlog.get_logger(__name__)
-EXCLUDED_MIGRATIONS = []
+EXCLUDED_MIGRATIONS: List[str] = []
 
 # Risky operation types can be moved to a constant for reuse
-RISKY_OPERATIONS = (RemoveField, AlterField, DeleteModel)
+RISKY_OPERATIONS: Tuple[type, ...] = (RemoveField, AlterField, DeleteModel)
 
 
 class Command(BaseCommand):
