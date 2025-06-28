@@ -1,6 +1,6 @@
 """This module provides a class to scrub sensitive information from log records."""
 from dataclasses import asdict, is_dataclass
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 
 from .pii_regex import PIIRegex
 
@@ -42,7 +42,7 @@ class PIIScrubber:
         }
 
     @classmethod
-    def __get_regex_key_with_scrub_fun_map(cls) -> dict[str, callable[[str], str]]:
+    def __get_regex_key_with_scrub_fun_map(cls) -> Dict[str, Callable[[str], str]]:
         """
         Get a mapping of regex types to their corresponding scrub functions.
 
