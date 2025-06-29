@@ -2,6 +2,8 @@
 import typing
 from typing import Any
 
+from common.logger import BaseLogger
+
 if typing.TYPE_CHECKING:
     from common.models import JSONDataModel
 
@@ -16,7 +18,9 @@ class JSONDataRepository:
         Args:
             model_instance (JSONDataModel): The model instance to access and modify.
         """
+        super().__init__()
         self.model = model_instance
+        self.logger = BaseLogger(instance=self)
 
     def get_value_from_json_data(self, key: str, default: Any = None) -> Any:
         """Fetch value from json_data.
