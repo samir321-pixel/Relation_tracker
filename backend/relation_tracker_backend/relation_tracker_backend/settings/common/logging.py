@@ -75,7 +75,7 @@ LOGGING: dict = {
             "level": log_level,
             "propagate": False,
         },
-        "relation_tracker_backend_app.trace": {
+        "relation_tracker_backend.trace": {
             "handlers": ["celery_app"],
             "level": log_level,
             "propagate": False,
@@ -85,21 +85,21 @@ LOGGING: dict = {
             "level": log_level,
             "propagate": False,
         },
-        "relation_tracker_backend_app": {
+        "relation_tracker_app": {
             "level": log_level,
             "handlers": ["default"],
             "propagate": False,
         },
-        "relation_tracker_backend_app.graphql.errors.handled": {
+        "relation_tracker_app.graphql.errors.handled": {
             "handlers": ["default"],
             "level": log_level,
             "propagate": False,
         },
-        "relation_tracker_backend_app.execution.utils": {
+        "relation_tracker_app.execution.utils": {
             "propagate": False,
             "handlers": ["null"],
         },
-        "relation_tracker_backend_app.execution.executor": {
+        "relation_tracker_app.execution.executor": {
             "propagate": False,
             "handlers": ["null"],
         },

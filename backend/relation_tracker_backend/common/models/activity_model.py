@@ -1,7 +1,7 @@
 """This module defines the abstract base class for activity models."""
 from typing import TYPE_CHECKING
 
-from common.dataclasses import ActivityStatusEnum, BaseCharLenghts
+from common.enums import ActivityStatusEnum, BaseCharLenghts
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _

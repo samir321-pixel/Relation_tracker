@@ -4,12 +4,12 @@ from argparse import ArgumentParser
 from importlib import import_module
 from typing import List, Set, Tuple
 
-import structlog
+from common.enums import LoggingLevelEnum
+from common.logger import BaseLogger
 from django.core.management import BaseCommand
 from django.db.migrations import AlterField, DeleteModel, RemoveField
 from django.db.migrations.loader import MigrationLoader
 
-logger = structlog.get_logger(__name__)
 EXCLUDED_MIGRATIONS: List[str] = []
 
 # Risky operation types can be moved to a constant for reuse
@@ -20,6 +20,16 @@ class Command(BaseCommand):
     """Management command to analyze a given app migration files & detect risky operations."""
 
     help = "Check migrations for specific operations in an app."
+
+    def __init__(self):
+        """
+        Initialize the Command with the logger.
+
+        The logger is a BaseLogger instance that logs messages with the class
+        name and module name of the Command instance.
+        """
+        super().__init__()
+        self.logger = BaseLogger(instance=self)
 
     def add_arguments(self, parser: ArgumentParser) -> None:
         """
@@ -43,17 +53,20 @@ class Command(BaseCommand):
             *args: Positional arguments.
             **kwargs: Keyword arguments. Expects 'app_name' and optionally 'throw_exception'.
         """
-        logger.info(
-            f"Initialized {self.__class__.__name__}:{self.__module__.split('.')[-1]}."
-        )
         app_name = kwargs["app_name"]
         throw_exception = kwargs.get("throw_exception", False)
         risky_migrations = self.check_risky_migrations(app_name)
+        self.logger.log_function_entry(
+            log_text=f"Checking migrations for app '{app_name}'",
+            logger_type=LoggingLevelEnum.DEBUG,
+            arguments={"app_name": app_name},
+        )
 
         if risky_migrations:
             for migration, operation in risky_migrations:
-                print(
-                    f"Found risky operation '{operation}' in migration '{migration}'."
+                self.logger.log_function_entry(
+                    log_text=f"Found risky operation '{operation}' in migration '{migration}'",
+                    logger_type=LoggingLevelEnum.DEBUG,
                 )
 
             if throw_exception:
@@ -76,7 +89,10 @@ class Command(BaseCommand):
 
         for migration in migration_names:
             if migration in EXCLUDED_MIGRATIONS:
-                print(f"Skipping {migration} Excluded.")
+                self.logger.log_function_entry(
+                    log_text=f"Skipping {migration} Excluded.",
+                    logger_type=LoggingLevelEnum.INFO,
+                )
                 continue
 
             operations = self.get_migration_operations(app_name, migration)
@@ -121,7 +137,10 @@ class Command(BaseCommand):
             migration_class = getattr(migration_module, "Migration", None)
             return getattr(migration_class, "operations", []) if migration_class else []
         except ImportError:
-            print(f"Could not import migration {migration_name}.")
+            self.logger.log_function_entry(
+                log_text=f"Could not import migration {migration_name}.",
+                logger_type=LoggingLevelEnum.DEBUG,
+            )
             return []
 
     def get_risky_operations(self, operations: List) -> List[str]:
