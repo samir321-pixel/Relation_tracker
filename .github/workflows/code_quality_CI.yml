@@ -43,4 +43,4 @@ jobs:
 
       - name: Run Test
         run: |
-          poetry run --directory backend pytest -s -vv
+          poetry run --directory backend pytest --benchmark-compare -s -vv
