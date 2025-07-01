@@ -18,6 +18,9 @@ structlog = "^25.4.0"
 pytest = "^8.4.1"
 celery = "^5.5.3"
 pytest-benchmark = "^5.1.0"
+boto3 = "^1.39.0"
+cryptography = "^45.0.4"
+pandas = "^2.3.0"
 
 
 [tool.poetry.group.dev.dependencies]

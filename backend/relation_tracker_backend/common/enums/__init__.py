@@ -1,3 +1,5 @@
 from .activity_status_enum import ActivityStatusEnum
 from .base_char_lenghts_enum import BaseCharLenghts
+from .extend_enum import ExtendEnum
 from .logging_level_enum import LoggingLevelEnum
+from .storage_object_extension_enum import StorageObjectExtensionEnum
