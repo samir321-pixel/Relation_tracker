@@ -18,7 +18,7 @@ class RemoteMessageLog(BaseModel, TimestampedModel):
         cls, *, content_object: Model, remote_message: "RemoteMessageActivity"
     ) -> "RemoteMessageLog":
         """
-        Updates or creates a remote message repository entry in the database.
+        Update or creates a remote message repository entry in the database.
 
         Locates an existing record based on the combination of `content_object` and
         `remote_message`. If found, updates the instance with new values. Otherwise,

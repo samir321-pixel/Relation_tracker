@@ -1,7 +1,11 @@
 """This module provides a class for building RemoteMessageLogs from model instances."""
+import typing
 from typing import Any, List
 
-# from .models import RemoteMessageLog #TODO
+from common.models.remote_message_log import RemoteMessageLog
+
+if typing.TYPE_CHECKING:
+    from common.models import RemoteMessageActivity
 
 
 class RemoteMessageLogBuilder:
