@@ -3,6 +3,7 @@ from common import models
 from common.models import RemoteMessageActivity, TimestampedModel
 from common.models.base import BaseModel
 from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
 from django.db.models import ForeignKey, Model, UUIDField
 
 
