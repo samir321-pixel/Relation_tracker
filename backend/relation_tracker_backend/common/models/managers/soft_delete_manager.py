@@ -7,6 +7,8 @@ from ..querysets import SoftDeleteQuerySet
 class SoftDeleteManager(models.Manager):
     """SoftDeleteManager acts as a manager for models that support soft deletion."""
 
+    use_for_related_fields: bool = True
+
     def __init__(
         self,
         *args: str,
