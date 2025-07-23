@@ -27,7 +27,7 @@ EXPECTED_RISKY_RESULTS: List[Tuple[str, str]] = [
 
 
 def test_check_risky_migrations_returns_expected_operations(
-    mock_check_migrations_command,
+    mock_check_migrations_command, benchmark
 ):
     """
     Test that the command correctly identifies risky operations in a migration.
@@ -50,12 +50,16 @@ def test_check_risky_migrations_returns_expected_operations(
             return_value=RISKY_OPS,
         ),
     ):
-        result = mock_check_migrations_command.check_risky_migrations("dummy_app")
+        result = benchmark(
+            lambda: mock_check_migrations_command.check_risky_migrations("dummy_app")
+        )
 
     assert sorted(result) == sorted(EXPECTED_RISKY_RESULTS)
 
 
-def test_check_risky_migrations_skips_excluded(mock_check_migrations_command):
+def test_check_risky_migrations_skips_excluded(
+    mock_check_migrations_command, benchmark
+):
     """
     Test that excluded migrations are properly skipped and not evaluated.
 
@@ -79,7 +83,9 @@ def test_check_risky_migrations_skips_excluded(mock_check_migrations_command):
             mock_check_migrations_command, "get_migration_operations"
         ) as mock_get_ops,
     ):
-        result = mock_check_migrations_command.check_risky_migrations("dummy_app")
+        result = benchmark(
+            lambda: mock_check_migrations_command.check_risky_migrations("dummy_app")
+        )
 
     # Assertions
     mock_get_ops.assert_not_called()  # It shouldn't even check operations
@@ -90,7 +96,7 @@ def test_check_risky_migrations_skips_excluded(mock_check_migrations_command):
 
 
 def test_handle_raises_exception_on_risky_migration_with_flag(
-    mock_check_migrations_command,
+    mock_check_migrations_command, benchmark
 ):
     """
     Test that `handle()` raises an exception when risky migrations are found and `--throw-exception` is passed.
@@ -111,6 +117,10 @@ def test_handle_raises_exception_on_risky_migration_with_flag(
         ),
         pytest.raises(Exception) as exc_info,
     ):
-        mock_check_migrations_command.handle(app_name="dummy_app", throw_exception=True)
+        benchmark(
+            lambda: mock_check_migrations_command.handle(
+                app_name="dummy_app", throw_exception=True
+            )
+        )
 
     assert "Breaking operations identified" in str(exc_info.value)

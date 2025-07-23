@@ -55,7 +55,7 @@ class PIIScrubber:
             "phone_with_exts": PIIScrubber.scrub_phone,
             "emails": PIIScrubber.scrub_email_address,
             "credit_cards": PIIScrubber.scrub_credit_card,
-            "zip_code": PIIScrubber.scrub_zip_code,
+            # "zip_code": PIIScrubber.scrub_zip_code, # TODO: This does not exists
         }
 
     @staticmethod

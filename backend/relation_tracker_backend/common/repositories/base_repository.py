@@ -2,6 +2,9 @@
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
+from common.enums import LoggingLevelEnum
+from common.logger import BaseLogger
+
 # from django.conf import settings
 from django.db.models import Model, QuerySet
 
@@ -25,9 +28,7 @@ class BaseRepository(Generic[T]):
         """
         self.model = model
         self.manager = model.objects
-        print(
-            f"Initialized {self.__class__.__name__} for model: {self.model.__name__}."
-        )
+        self.logger = BaseLogger(instance=self)
 
     def create(
         self,
@@ -57,8 +58,10 @@ class BaseRepository(Generic[T]):
             if skip_signals:
                 instance.skip_signals = skip_signals
             instance.save()
-        except Exception:
-            print("error")
+        except Exception as e:
+            self.logger.log_function_entry(
+                log_text=str(e), logger_type=LoggingLevelEnum.DEBUG
+            )
         return instance
 
     def get_by_id(
@@ -205,9 +208,11 @@ class BaseRepository(Generic[T]):
         instance, created = self.manager.get_or_create(defaults=defaults, **lookup)
 
         if created:
-            print(f"Created new {self.model.__name__} instance with ID: {instance.id}")
+            self.logger.log_function_entry(
+                f"Created new {self.model.__name__} instance with ID: {instance.id}"
+            )
         else:
-            print(
+            self.logger.log_function_entry(
                 f"Retrieved existing {self.model.__name__} instance with ID: {instance.id}"
             )
 
@@ -220,12 +225,16 @@ class BaseRepository(Generic[T]):
         Args:
             instances (List[T]): List of model instances to create.
         """
-        print(f"Bulk creating {self.model.__name__} instances.")
+        self.logger.log_function_entry(
+            f"Bulk creating {self.model.__name__} instances."
+        )
         self.manager.bulk_create(
             instances,
             batch_size=10,  # TODO: set bulk size in settings.BULK_CREATE_BATCH_SIZE
         )
-        print(f"Bulk created {self.model.__name__} instances, count: {len(instances)}")
+        self.logger.log_function_entry(
+            f"Bulk created {self.model.__name__} instances, count: {len(instances)}"
+        )
 
     def bulk_update(self, instances: List[T], fields: List[str]) -> None:
         """
@@ -238,7 +247,9 @@ class BaseRepository(Generic[T]):
         Returns:
             None
         """
-        print(f"Bulk updating {self.model.__name__} instances.")
+        self.logger.log_function_entry(
+            f"Bulk updating {self.model.__name__} instances."
+        )
         self.manager.bulk_update(
             objs=instances,
             fields=fields,

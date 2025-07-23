@@ -5,3 +5,4 @@
 *.pyc
 backend/relation_tracker_backend/db.sqlite3
 /.vscode
+.vscode/settings.json

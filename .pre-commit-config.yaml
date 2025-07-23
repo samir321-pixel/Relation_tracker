@@ -66,6 +66,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: check-logger
+        name: check logger
+        entry: poetry run --directory backend python relation_tracker_backend/manage.py check_logger
+        language: system
+        types: [ python ]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
       - id: remove-pycache
         name: clean pycache
         entry: poetry run --directory backend python relation_tracker_backend/manage.py clean_pycache
