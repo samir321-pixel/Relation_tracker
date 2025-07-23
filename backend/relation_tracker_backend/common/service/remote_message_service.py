@@ -37,7 +37,7 @@ class RemoteMessageService:
         """
         self.remote_message = remote_message
 
-    def upload_remote_message(self, instances) -> None:
+    def upload_remote_message(self, instances: list) -> None:
         """
         Upload a remote message log for given instances.
 

@@ -5,6 +5,7 @@ This class provides methods for managing and querying `RemoteMessageLog`
 objects in the data store. It inherits from `BaseRepository` and
 specializes its functionality for the `RemoteMessageLog` model.
 """
+from common.logger import BaseLogger
 from common.models.remote_message_log import RemoteMessageLog
 from common.repositories import BaseRepository
 
@@ -32,3 +33,4 @@ class RemoteMessageLogRepository(BaseRepository):
             None
         """
         super().__init__(RemoteMessageLog)
+        self.logger = BaseLogger(instance=self)
