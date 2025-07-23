@@ -1,2 +1,3 @@
 from .base_repository import BaseRepository
 from .json_data_repository import JSONDataRepository
+from .remote_message_log_repository import RemoteMessageLogRepository

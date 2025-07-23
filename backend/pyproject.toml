@@ -21,7 +21,6 @@ pytest-benchmark = "^5.1.0"
 boto3 = "^1.39.0"
 cryptography = "^45.0.4"
 pandas = "^2.3.0"
-pydeps = "^3.0.1"
 
 
 [tool.poetry.group.dev.dependencies]
