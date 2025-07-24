@@ -441,7 +441,7 @@ class StorageService:
     @staticmethod
     def sync_location(
         bucket: str, source_key: str, destination_key: str, **kwargs: dict
-    ) -> typing.List(str):
+    ) -> typing.List[str]:
         """
         Sync all objects in a source prefix to a destination prefix in an S3 bucket.
 

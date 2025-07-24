@@ -7,8 +7,8 @@ instances and storing them using repositories.
 """
 import typing
 
-from common.builders import RemoteMessageLogBuilder
-from common.repositories.remote_message_log_repository import RemoteMessageLogRepository
+from common.repositories import RemoteMessageLogRepository
+from relation_tracker_app.models.builders import RemoteMessageLogBuilder
 
 if typing.TYPE_CHECKING:
     from common.models import RemoteMessageActivity
