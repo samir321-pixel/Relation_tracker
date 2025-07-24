@@ -10,6 +10,7 @@ Classes:
         length, maximum length, and characters validation.
 """
 from common.enums import BaseCharLenghts
+from common.validators import ValidateUnwantedCharacters
 from django.core.validators import MinLengthValidator
 from django.db.models import CharField
 
