@@ -22,6 +22,7 @@ boto3 = "^1.39.0"
 cryptography = "^45.0.4"
 pandas = "^2.3.0"
 requests = "^2.32.4"
+pytest-factoryboy = "^2.8.1"
 
 
 [tool.poetry.group.dev.dependencies]
